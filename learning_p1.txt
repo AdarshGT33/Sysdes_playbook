@@ -1,0 +1,65 @@
+In phase 1, 
+the objective is to 
+understand behaviour of the request response life cycle
+
+
+For phase 1, 
+I'm going to make a finance API for which the requirments are
+1. what should it do
+1.1 it should check the user's bank balance and return boolean if the 
+balance in the account is less than 1000 rs
+if not true {
+    user name:
+    account no:
+    available balance:
+    message:
+    date:
+    time:
+} 
+if true{
+    user name:
+    account no:
+    message: 
+    date: 
+    time:
+}
+
+for multiple requests to check the threshold of what API can handle, I'll use batching in postman
+
+for database and persistant storage, since it's a finance API I'll be using Postgresql 
+
+and I'm going to make the API using Go out of pure intention of using it.
+
+
+
+
+-----------------------------------------09/12/2026--------------------------------------------------------
+
+
+what is a reverse proxy?
+A server, in between user and web-server that handles requests from user and responses from the server
+also handling other operations such as load balancing, TLS, traffic management, optimization, and 
+caching.
+
+But why reverse proxy, was usual request-response flow with API as intermediary not enough?
+It isn't about being enough and there is nothing fatal about normal request-respone flow including API servers.
+But in these flows, the API has to handle everything all at once, it also has to receive request from user, it 
+needs to check the cache, it also needs to verify TLS, it also needs to pass the request to the server and GET 
+the response, it also needs to manage traffic to the server. So all we have done is, remove everything extra from
+API so all they do now is recieve request from the proxy server, GET the response from the server and send the 
+response back to the proxy which then gives it back to the user. And reverse proxy now handles everything other than
+request correspondance.
+user → reverse proxy → API server → reverse proxy → user
+
+
+what is the difference between database and persistant storage?
+A database is system to manage and query data such as mongodb, postgresql, mysql, etc whereas persistent storage is any storage which retains data after a 
+process stops or a machine restarts such as SSDs.
+
+
+
+IDK how it's going to sound, but I hand wrote all the code, of database connection and I struggled a lot, but it was 
+after a while even for me that I hand wrote the code for database connection, usually I'm always thinking about the next
+thing, what and how the next task needs to implement. 
+But I'm going to take this opportunity to hand write all of my code, even in my last project that was my what I wanted to do but after a while I just wanted
+to get done with it, I have a feeling this would be different.
