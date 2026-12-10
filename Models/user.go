@@ -1,4 +1,4 @@
-package Models
+package models
 
 import (
 	"time"
@@ -7,10 +7,11 @@ import (
 )
 
 type User struct {
-	ID             uuid.UUID `gorm:"type:uuid;default:gen_random_uuid();primarykey"`
-	Username       string    `gorm:"not_null" json:"username"`
-	Account_Number uint      `gorm:"not_null;unique" json:"account number"`
-	Balance        int
-	CreatedAt      time.Time
-	UpdatedAt      time.Time
+	ID            uuid.UUID `gorm:"type:uuid;default:gen_random_uuid();primarykey"`
+	Username      string    `gorm:"not null" json:"username"`
+	AccountNumber uint      `gorm:"column:accountnumber;not null;unique" json:"AccountNumber"`
+	Balance       int
+	Limit         uint
+	CreatedAt     time.Time
+	UpdatedAt     time.Time
 }

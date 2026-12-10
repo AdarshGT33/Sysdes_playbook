@@ -3,8 +3,9 @@ package main
 import (
 	"log"
 
+	"github.com/AdarshGT33/Sysdes_playbook/database"
+	"github.com/AdarshGT33/Sysdes_playbook/handler"
 	"github.com/gin-gonic/gin"
-	"main.go/database"
 )
 
 func main() {
@@ -25,6 +26,7 @@ func main() {
 			"message": "pong",
 		})
 	})
+	r.GET("/check_balance", handler.CheckBalance)
 
 	r.Run("localhost:3000")
 }

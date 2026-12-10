@@ -63,3 +63,11 @@ after a while even for me that I hand wrote the code for database connection, us
 thing, what and how the next task needs to implement. 
 But I'm going to take this opportunity to hand write all of my code, even in my last project that was my what I wanted to do but after a while I just wanted
 to get done with it, I have a feeling this would be different.
+
+--------------------------------------------------------------10/12/2026----------------------------------------------------------------------
+
+handler for GETting user's available balance and check whether it is above the limit or not.
+the condition would look something like this:
+if balance < limit -> json object with message: your balance is below the limit 
+else if balance == limit -> json object with message: your balance is at the limit
+else -> json object with message: your balance is above the limit

@@ -3,9 +3,9 @@ package database
 import (
 	"log"
 
+	"github.com/AdarshGT33/Sysdes_playbook/models"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
-	"main.go/Models"
 )
 
 var DB *gorm.DB
@@ -19,7 +19,7 @@ func ConnectDB() (*gorm.DB, error) {
 
 	log.Println("Database connected successfullly!!!")
 
-	err = db.AutoMigrate(&Models.User{})
+	err = db.AutoMigrate(&models.User{})
 
 	if err != nil {
 		return nil, err
