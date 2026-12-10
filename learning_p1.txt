@@ -71,3 +71,7 @@ the condition would look something like this:
 if balance < limit -> json object with message: your balance is below the limit 
 else if balance == limit -> json object with message: your balance is at the limit
 else -> json object with message: your balance is above the limit
+
+Built the handler for checking balance, populated the db with 100 test cases and ran some test that happen to break and go beyond the logic applied. 
+
+The next thing is to use K6 to send concurrent request and introduce artificial delays to push it to it's limit and build on those newly reached benchmarks.
